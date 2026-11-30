@@ -19,7 +19,15 @@ const fieldDefinitions: (EditableColumnDefinition<TaskTemplateDTO> & {
   { name: "firstOccurrenceStartDate", type: "date", isFullRow: true },
   { name: "overdueAfter", type: "interval" },
   { name: "nextOccurrenceEvery", type: "interval" },
-  { name: "description", type: "text", isFullRow: true },
+  { name: "description", type: "textarea", isFullRow: true, rows: 3 },
+];
+
+const noteFieldDefinitions: (EditableColumnDefinition<TaskTemplateDTO> & {
+  isFullRow?: boolean;
+  shouldHideLabel?: boolean;
+})[] = [
+  { name: "title", type: "text", isFullRow: true, shouldHideLabel: true },
+  { name: "description", type: "textarea", isFullRow: true, rows: 15 },
 ];
 
 export function UpdateTaskModal(props: {
@@ -53,7 +61,7 @@ export function UpdateTaskModal(props: {
     <Dialog open={props.isOpened} onOpenChange={() => props.onClose()}>
       <DialogContent showCloseButton={false} initialFocus={false}>
         <div className="grid grid-cols-2 gap-4">
-          {fieldDefinitions.map((definition) => (
+          {(updatedTaskTemplate.tags["note"] ? noteFieldDefinitions : fieldDefinitions).map((definition) => (
             <div key={definition.name} className={definition.isFullRow ? "col-span-2" : ""}>
               {!definition.shouldHideLabel && <div className="mb-1">{camelCaseToSentence(definition.name)}:</div>}
               <EditableTableCell

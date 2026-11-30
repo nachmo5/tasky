@@ -1,5 +1,5 @@
 import { GlobalConsumer, type TaskOccurrence } from "@/config/store";
-import { getMonthGridCalendarDates, MONTHS, WEEK_DAYS } from "@repo/lib";
+import { getMonthGridCalendarDates, MONTHS, WEEK_DAYS, type LocalISO } from "@repo/lib";
 import { cn } from "cn";
 import { useState } from "react";
 import { Button } from "../base/button";
@@ -20,7 +20,7 @@ export function CalendarViewContainer() {
 
   const monthGridCalendarDates = getMonthGridCalendarDates(currentYear, currentMonth);
   const from = monthGridCalendarDates[0]!;
-  const to = monthGridCalendarDates[monthGridCalendarDates.length - 1]!;
+  const to = monthGridCalendarDates[monthGridCalendarDates.length - 1]!.replace("T00:00:00", "T23:59:59") as LocalISO;
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   return (
