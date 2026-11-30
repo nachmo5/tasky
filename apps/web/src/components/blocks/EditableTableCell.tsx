@@ -4,6 +4,7 @@ import { Input } from "../base/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../base/select";
 import { DebouncedInput } from "./DebouncedInput";
 import { camelCaseToSentence } from "@/lib/string.lib";
+import { DebouncedTextArea } from "./DebouncedTextarea";
 
 type FieldsOfType<TRow, TValue> = {
   [K in keyof TRow]-?: TRow[K] extends TValue ? K : never;
@@ -11,6 +12,7 @@ type FieldsOfType<TRow, TValue> = {
 
 export type EditableColumnDefinition<TRow> =
   | { name: FieldsOfType<TRow, string | null>; type: "text" }
+  | { name: FieldsOfType<TRow, string | null>; type: "textarea"; rows: number }
   | { name: FieldsOfType<TRow, number>; type: "number" }
   | { name: FieldsOfType<TRow, LocalISO>; type: "date" }
   | { name: FieldsOfType<TRow, string>; type: "select"; options: readonly string[] }
@@ -41,6 +43,17 @@ export function EditableTableCell<TRow>({
           formatValue={(value) => value ?? ""}
           parseValue={(text) => (text === "" && isNullable ? null : text)}
           onChange={change}
+        />
+      );
+    }
+    case "textarea": {
+      return (
+        <DebouncedTextArea
+          className={changedClassName}
+          value={(row[definition.name] as string) ?? ""}
+          onChange={change}
+          placeholder="Fill area"
+          rows={definition.rows}
         />
       );
     }
